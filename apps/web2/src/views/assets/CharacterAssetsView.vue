@@ -17,6 +17,7 @@ import AppSkeleton from '@/components/AppSkeleton.vue'
 import AppEmpty from '@/components/AppEmpty.vue'
 import AppInput from '@/components/AppInput.vue'
 import { useUiStore } from '@/stores/ui'
+import { authFileUrl } from '@/utils/media'
 import { bookApi } from '@/api/modules/book'
 import { dramaApi, type DramaAsset, type DramaProject } from '@/api/modules/drama'
 
@@ -41,7 +42,7 @@ const scenes = computed(() => filtered.value.filter(a => a.kind !== 'character')
 
 function mediaUrl(p?: string) {
   if (!p) return ''
-  return p.startsWith('http') ? p : `/api/files/${p}`
+  return p.startsWith('http') ? p : authFileUrl(`/api/files/${p}`)
 }
 
 /** ★ 聚合：遍历该书下所有短剧项目，拉取资产（后端无全局资产接口） */

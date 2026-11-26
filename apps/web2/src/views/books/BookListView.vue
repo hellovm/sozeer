@@ -17,6 +17,7 @@ import bookApi, {
 } from '@/api/modules/book'
 import { useUiStore } from '@/stores/ui'
 import { ApiError } from '@/types/api'
+import { authFileUrl } from '@/utils/media'
 import AppButton from '@/components/AppButton.vue'
 import AppCard from '@/components/AppCard.vue'
 import AppInput from '@/components/AppInput.vue'
@@ -163,7 +164,7 @@ async function regenerateCover() {
 function downloadCover() {
   if (!coverPreview.value) return
   const a = document.createElement('a')
-  a.href = coverPreview.value
+  a.href = authFileUrl(coverPreview.value)
   a.download = `${(coverTitle.value || 'cover').slice(0, 40)}.png`
   a.target = '_blank'
   a.rel = 'noopener'
@@ -602,7 +603,7 @@ async function doImport() {
       <div class="cov">
         <p class="cov__title">{{ coverTitle }}</p>
         <div class="cov__stage">
-          <img v-if="coverPreview" :src="coverPreview" :alt="coverTitle" class="cov__img" />
+          <img v-if="coverPreview" :src="authFileUrl(coverPreview)" :alt="coverTitle" class="cov__img" />
           <p v-else class="muted tiny">生成中…</p>
         </div>
         <p v-if="!coverBaseOk" class="cov__note">

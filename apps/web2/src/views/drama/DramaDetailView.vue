@@ -33,6 +33,7 @@ import AppButton from '@/components/AppButton.vue'
 import AppTag from '@/components/AppTag.vue'
 import AppTabs from '@/components/AppTabs.vue'
 import AppProgress from '@/components/AppProgress.vue'
+import { authFileUrl } from '@/utils/media'
 import AppSkeleton from '@/components/AppSkeleton.vue'
 import AppEmpty from '@/components/AppEmpty.vue'
 import type { TabItem } from '@/types/components'
@@ -199,7 +200,7 @@ async function submitFilm() {
 function downloadFile(url?: string, filename?: string) {
   if (!url) return
   const a = document.createElement('a')
-  a.href = url
+  a.href = authFileUrl(url)
   a.target = '_blank'
   a.rel = 'noopener'
   if (filename) a.download = filename
@@ -240,7 +241,7 @@ function fmt(s?: string) { return s ? s.replace('T', ' ').slice(0, 16) : '—' }
 
 function mediaUrl(p?: string) {
   if (!p) return ''
-  return p.startsWith('http') ? p : `/api/files/${p}`
+  return p.startsWith('http') ? p : authFileUrl(`/api/files/${p}`)
 }
 
 onMounted(boot)
@@ -273,7 +274,7 @@ onMounted(boot)
       <AppCard title="海报">
         <div class="poster">
           <div class="poster__stage">
-            <img v-if="posterUrl" :src="posterUrl" :alt="project?.title" class="poster__img" />
+            <img v-if="posterUrl" :src="authFileUrl(posterUrl)" :alt="project?.title" class="poster__img" />
             <p v-else class="poster__empty">尚未生成 · 点右侧「生成海报」出一张 9:16 竖屏海报</p>
           </div>
           <div class="poster__acts">
